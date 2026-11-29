@@ -14,7 +14,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # 例如 serialport 这类没有 linux 预编译产物的包
 RUN sed -Ei "s@(security|ports|archive).ubuntu.com@mirrors.cloud.tencent.com@g" /etc/apt/sources.list && \
     apt-get update && \
-    apt-get install -y curl wget unzip git openssh-client openssh-server vim jq sudo bash-completion lsof build-essential && \
+    apt-get install -y curl wget unzip git git-lfs openssh-client openssh-server vim jq sudo bash-completion lsof build-essential && \
     apt-get clean && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
 
 # 安装 cloudflared（Cloudflare Tunnel 客户端）
